@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Wada Treasures Marketplace | वाडा खजिना</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --maroon:#6B1A1A;
+  --maroon-dark:#4A0E0E;
+  --maroon-light:#8B2E2E;
+  --gold:#C9922A;
+  --gold-light:#E8B84B;
+  --gold-pale:#F5D98E;
+  --beige:#F4ECD8;
+  --beige-dark:#E8D5B0;
+  --cream:#FBF6ED;
+  --brown:#3D1C02;
+  --text-dark:#2A1200;
+  --text-mid:#5C3317;
+  --shadow:rgba(43,12,0,0.25);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'EB Garamond',serif;
+  background:var(--cream);
+  color:var(--text-dark);
+  font-size:17px;
+  line-height:1.6;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--beige)}
+::-webkit-scrollbar-thumb{background:var(--maroon);border-radius:4px}
+
+/* TEXTURE OVERLAY */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='transparent'/%3E%3Ccircle cx='1' cy='1' r='0.5' fill='%23C9922A' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;
+}
+
+/* NAV */
+nav{
+  background:var(--maroon-dark);
+  border-bottom:3px solid var(--gold);
+  position:sticky;top:0;z-index:1000;
+  box-shadow:0 4px 20px var(--shadow);
+}
+.nav-inner{
+  max-width:1280px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 24px;
+}
+.nav-logo{
+  font-family:'Cinzel Decorative',cursive;
+  color:var(--gold-light);font-size:1.15rem;
+  text-decoration:none;letter-spacing:1px;
+  display:flex;flex-direction:column;line-height:1.2;
+}
+.nav-logo span{font-family:'Noto Sans Devanagari',sans-serif;font-size:0.7rem;color:var(--gold-pale);font-weight:400;letter-spacing:2px}
+.nav-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nav-links a,.nav-links button{
+  color:var(--beige);font-family:'EB Garamond',serif;font-size:0.95rem;
+  text-decoration:none;background:none;border:none;cursor:pointer;
+  padding:6px 14px;border-radius:4px;transition:all 0.2s;
+  letter-spacing:0.5px;
+}
+.nav-links a:hover,.nav-links button:hover{color:var(--gold-light);background:rgba(201,146,42,0.15)}
+.nav-links .btn-sell{
+  background:var(--gold);color:var(--maroon-dark);
+  font-weight:600;border-radius:6px;padding:7px 18px;
+}
+.nav-links .btn-sell:hover{background:var(--gold-light);color:var(--maroon-dark)}
+#notif-bell{position:relative}
+#notif-count{
+  position:absolute;top:-5px;right:-5px;
+  background:#E53E3E;color:#fff;border-radius:50%;
+  width:18px;height:18px;font-size:11px;display:none;
+  align-items:center;justify-content:center;font-family:sans-serif;
+}
+
+/* PAGES */
+.page{display:none;min-height:80vh;position:relative;z-index:1}
+.page.active{display:block}
+
+/* HERO */
+#hero-section{
+  background:linear-gradient(160deg,var(--maroon-dark) 0%,#2A0A0A 60%,#1A0505 100%);
+  position:relative;overflow:hidden;padding:80px 24px 100px;
+  text-align:center;
+}
+#hero-section::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23C9922A' stop-opacity='0.15'/%3E%3Cstop offset='1' stop-color='transparent'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='400' cy='200' rx='500' ry='250' fill='url(%23g)'/%3E%3C/svg%3E") center/cover;
+  pointer-events:none;
+}
+/* Fort silhouette SVG */
+#hero-section::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:120px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0,120 L0,70 L20,70 L20,40 L40,40 L40,70 L60,70 L60,50 L80,50 L80,70 L100,70 L100,40 L120,40 L120,70 L140,70 L140,60 L160,60 L160,70 L180,70 L180,30 L200,30 L200,70 L220,70 L220,50 L240,50 L240,70 L280,70 L280,80 L360,80 L360,70 L400,70 L400,50 L420,50 L420,40 L440,40 L440,50 L460,50 L460,70 L500,70 L500,80 L560,80 L560,70 L600,70 L600,50 L620,50 L620,40 L640,40 L640,50 L660,50 L660,70 L700,70 L700,30 L720,30 L720,70 L740,70 L740,50 L760,50 L760,70 L800,70 L800,80 L900,80 L900,70 L940,70 L940,50 L960,50 L960,40 L980,40 L980,50 L1000,50 L1000,70 L1040,70 L1040,60 L1060,60 L1060,70 L1100,70 L1100,40 L1120,40 L1120,70 L1140,70 L1140,50 L1160,50 L1160,70 L1200,70 L1200,30 L1220,30 L1220,70 L1260,70 L1260,80 L1340,80 L1340,70 L1380,70 L1380,50 L1400,50 L1400,70 L1440,70 L1440,120 Z' fill='%23F4ECD8' opacity='0.08'/%3E%3C/svg%3E");
+  background-size:100% 100%;pointer-events:none;
+}
+.hero-badge{
+  display:inline-block;border:1px solid var(--gold);color:var(--gold-pale);
+  font-size:0.75rem;letter-spacing:4px;text-transform:uppercase;
+  padding:5px 20px;margin-bottom:24px;font-family:'EB Garamond',serif;
+}
+#hero-section h1{
+  font-family:'Cinzel Decorative',cursive;color:var(--gold-light);
+  font-size:clamp(1.8rem,5vw,3.2rem);line-height:1.2;margin-bottom:16px;
+  text-shadow:0 2px 20px rgba(201,146,42,0.4);
+}
+#hero-section .hero-sub{
+  color:var(--beige);font-size:1.15rem;max-width:600px;margin:0 auto 32px;
+  font-style:italic;
+}
+.hero-devanagari{
+  color:var(--gold-pale);font-family:'Noto Sans Devanagari',sans-serif;
+  font-size:1rem;margin-bottom:40px;opacity:0.8;letter-spacing:1px;
+}
+.hero-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-primary{
+  background:var(--gold);color:var(--maroon-dark);
+  padding:13px 32px;border-radius:6px;border:none;cursor:pointer;
+  font-family:'Cinzel Decorative',cursive;font-size:0.85rem;letter-spacing:1px;
+  transition:all 0.3s;box-shadow:0 4px 15px rgba(201,146,42,0.4);
+  text-decoration:none;display:inline-block;
+}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 6px 20px rgba(201,146,42,0.5)}
+.btn-outline{
+  background:transparent;color:var(--gold-light);
+  padding:13px 32px;border-radius:6px;border:2px solid var(--gold);cursor:pointer;
+  font-family:'EB Garamond',serif;font-size:1rem;letter-spacing:1px;
+  transition:all 0.3s;text-decoration:none;display:inline-block;
+}
+.btn-outline:hover{background:rgba(201,146,42,0.15);transform:translateY(-2px)}
+
+/* SEARCH BAR */
+.search-wrap{
+  max-width:700px;margin:-30px auto 0;position:relative;z-index:10;
+  padding:0 24px;
+}
+.search-inner{
+  background:#fff;border-radius:50px;
+  box-shadow:0 8px 40px rgba(43,12,0,0.2);
+  display:flex;overflow:hidden;border:2px solid var(--gold-pale);
+}
+.search-inner input{
+  flex:1;padding:14px 24px;border:none;outline:none;
+  font-family:'EB Garamond',serif;font-size:1rem;color:var(--text-dark);
+  background:transparent;
+}
+.search-inner select{
+  border:none;border-left:1px solid var(--beige-dark);outline:none;
+  padding:0 14px;background:var(--beige);color:var(--text-dark);
+  font-family:'EB Garamond',serif;cursor:pointer;
+}
+.search-inner button{
+  background:var(--maroon);color:#fff;border:none;
+  padding:0 28px;cursor:pointer;font-size:1.2rem;transition:background 0.2s;
+}
+.search-inner button:hover{background:var(--maroon-light)}
+
+/* SECTION STYLES */
+.section{padding:60px 24px;max-width:1280px;margin:0 auto}
+.section-title{
+  font-family:'Cinzel Decorative',cursive;color:var(--maroon);
+  font-size:1.5rem;margin-bottom:8px;
+}
+.section-sub{color:var(--text-mid);font-style:italic;margin-bottom:32px;font-size:1rem}
+.divider{
+  height:2px;background:linear-gradient(to right,transparent,var(--gold),transparent);
+  margin:8px 0 32px;
+}
+
+/* CATEGORIES */
+.categories-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px;margin-bottom:40px;
+}
+.cat-card{
+  background:var(--beige);border:1px solid var(--beige-dark);border-radius:10px;
+  padding:20px 12px;text-align:center;cursor:pointer;transition:all 0.25s;
+  box-shadow:0 2px 8px rgba(43,12,0,0.08);
+}
+.cat-card:hover,.cat-card.active{background:var(--maroon);color:#fff;border-color:var(--maroon);transform:translateY(-3px);box-shadow:0 6px 20px rgba(107,26,26,0.3)}
+.cat-card:hover .cat-icon,.cat-card.active .cat-icon{filter:invert(1) sepia(1) saturate(3) hue-rotate(0deg)}
+.cat-icon{font-size:2rem;margin-bottom:8px;display:block}
+.cat-card span{font-size:0.85rem;letter-spacing:0.5px;font-weight:600}
+.cat-card .cat-marathi{font-family:'Noto Sans Devanagari',sans-serif;font-size:0.7rem;opacity:0.7;display:block}
+
+/* LISTINGS GRID */
+.listings-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;
+}
+.item-card{
+  background:#fff;border-radius:12px;overflow:hidden;
+  box-shadow:0 3px 15px rgba(43,12,0,0.1);
+  border:1px solid var(--beige-dark);transition:all 0.3s;
+  display:flex;flex-direction:column;
+}
+.item-card:hover{transform:translateY(-5px);box-shadow:0 10px 35px rgba(107,26,26,0.18)}
+.item-card-img{
+  width:100%;height:200px;object-fit:cover;background:var(--beige);
+  display:block;position:relative;overflow:hidden;
+}
+.item-card-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s}
+.item-card:hover .item-card-img img{transform:scale(1.05)}
+.item-badge{
+  position:absolute;top:10px;left:10px;
+  background:var(--maroon);color:#fff;font-size:0.7rem;
+  padding:3px 10px;border-radius:4px;letter-spacing:1px;text-transform:uppercase;
+}
+.item-card-body{padding:16px;flex:1;display:flex;flex-direction:column}
+.item-cat{font-size:0.72rem;color:var(--gold);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px}
+.item-title{font-family:'Cinzel Decorative',cursive;font-size:0.95rem;color:var(--maroon-dark);margin-bottom:8px;line-height:1.3}
+.item-desc{font-size:0.88rem;color:var(--text-mid);flex:1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.item-footer{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid var(--beige-dark)}
+.item-price{font-family:'Cinzel Decorative',cursive;color:var(--maroon);font-size:1.05rem}
+.btn-contact{
+  background:var(--gold);color:var(--maroon-dark);border:none;
+  padding:7px 16px;border-radius:5px;cursor:pointer;font-size:0.82rem;
+  font-family:'EB Garamond',serif;font-weight:600;transition:all 0.2s;
+}
+.btn-contact:hover{background:var(--gold-light)}
+
+/* MODAL */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(10,2,0,0.75);
+  z-index:2000;display:none;align-items:center;justify-content:center;
+  padding:20px;backdrop-filter:blur(4px);
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:var(--cream);border-radius:16px;max-width:680px;width:100%;
+  max-height:90vh;overflow-y:auto;
+  box-shadow:0 20px 60px rgba(0,0,0,0.4);
+  border:2px solid var(--gold-pale);
+}
+.modal-header{
+  background:var(--maroon-dark);padding:20px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-radius:14px 14px 0 0;
+}
+.modal-header h2{font-family:'Cinzel Decorative',cursive;color:var(--gold-light);font-size:1.1rem}
+.modal-close{background:none;border:none;color:var(--beige);font-size:1.5rem;cursor:pointer;line-height:1}
+.modal-close:hover{color:var(--gold-light)}
+.modal-body{padding:28px}
+
+/* FORMS */
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:0.88rem;font-weight:600;color:var(--maroon);margin-bottom:6px;letter-spacing:0.5px}
+.form-group .label-marathi{font-family:'Noto Sans Devanagari',sans-serif;color:var(--text-mid);font-size:0.75rem;font-weight:400}
+.form-control{
+  width:100%;padding:11px 16px;border-radius:7px;
+  border:1.5px solid var(--beige-dark);background:#fff;
+  font-family:'EB Garamond',serif;font-size:1rem;color:var(--text-dark);
+  transition:border-color 0.2s;outline:none;
+}
+.form-control:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,146,42,0.15)}
+textarea.form-control{resize:vertical;min-height:100px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* IMAGE UPLOAD */
+.img-upload-zone{
+  border:2px dashed var(--beige-dark);border-radius:10px;
+  padding:30px;text-align:center;cursor:pointer;transition:all 0.2s;
+  background:var(--beige);
+}
+.img-upload-zone:hover,.img-upload-zone.dragover{border-color:var(--gold);background:rgba(201,146,42,0.08)}
+.img-upload-zone input[type=file]{display:none}
+.img-previews{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.img-preview{
+  width:80px;height:80px;border-radius:6px;object-fit:cover;
+  border:2px solid var(--beige-dark);position:relative;
+}
+.img-preview-wrap{position:relative;display:inline-block}
+.img-remove{
+  position:absolute;top:-6px;right:-6px;background:#E53E3E;color:#fff;
+  border-radius:50%;width:20px;height:20px;border:none;cursor:pointer;
+  font-size:12px;line-height:20px;text-align:center;
+}
+
+/* ITEM DETAIL MODAL */
+.item-imgs-slider{position:relative;margin-bottom:20px;border-radius:10px;overflow:hidden}
+.item-imgs-slider img{width:100%;max-height:320px;object-fit:cover;display:none}
+.item-imgs-slider img.active{display:block}
+.slider-dots{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.slider-dot{width:8px;height:8px;border-radius:50%;background:var(--beige-dark);cursor:pointer;border:none}
+.slider-dot.active{background:var(--maroon)}
+.detail-price{font-family:'Cinzel Decorative',cursive;color:var(--maroon);font-size:1.4rem;margin:12px 0}
+.detail-desc{color:var(--text-mid);line-height:1.8;margin-bottom:20px}
+.detail-meta{background:var(--beige);border-radius:8px;padding:16px;margin-bottom:20px;font-size:0.88rem}
+.detail-meta span{color:var(--text-mid)}
+.detail-meta strong{color:var(--maroon)}
+
+/* WHATSAPP BTN */
+.btn-whatsapp{
+  background:#25D366;color:#fff;border:none;
+  padding:12px 24px;border-radius:7px;cursor:pointer;
+  font-size:1rem;font-family:'EB Garamond',serif;font-weight:600;
+  display:flex;align-items:center;gap:8px;transition:all 0.2s;
+  text-decoration:none;justify-content:center;
+}
+.btn-whatsapp:hover{background:#1DA851;transform:translateY(-2px)}
+
+/* CONTACT FORM */
+.contact-form{border-top:1px solid var(--beige-dark);margin-top:20px;padding-top:20px}
+.contact-form h3{font-family:'Cinzel Decorative',cursive;color:var(--maroon);font-size:1rem;margin-bottom:16px}
+
+/* SELL TO OWNER PAGE */
+#sell-page{padding:40px 24px;max-width:780px;margin:0 auto}
+.page-header-band{
+  background:var(--maroon);color:var(--gold-light);
+  padding:40px 24px;text-align:center;margin-bottom:0;
+}
+.page-header-band h1{font-family:'Cinzel Decorative',cursive;font-size:1.6rem;margin-bottom:8px}
+.page-header-band p{color:var(--beige);font-style:italic}
+
+/* ADMIN */
+#admin-page{padding:40px 24px;max-width:1100px;margin:0 auto}
+.admin-tabs{display:flex;gap:4px;margin-bottom:30px;border-bottom:2px solid var(--beige-dark)}
+.admin-tab{
+  padding:10px 24px;background:none;border:none;cursor:pointer;
+  font-family:'EB Garamond',serif;font-size:1rem;color:var(--text-mid);
+  border-bottom:3px solid transparent;margin-bottom:-2px;transition:all 0.2s;
+}
+.admin-tab.active{color:var(--maroon);border-bottom-color:var(--maroon);font-weight:600}
+.admin-panel{display:none}
+.admin-panel.active{display:block}
+
+.admin-item{
+  background:#fff;border:1px solid var(--beige-dark);border-radius:10px;
+  padding:16px;margin-bottom:12px;display:flex;align-items:center;gap:16px;
+}
+.admin-item img{width:70px;height:70px;object-fit:cover;border-radius:8px;border:1px solid var(--beige-dark)}
+.admin-item-info{flex:1}
+.admin-item-info h4{font-family:'Cinzel Decorative',cursive;font-size:0.9rem;color:var(--maroon-dark);margin-bottom:4px}
+.admin-item-info p{font-size:0.82rem;color:var(--text-mid)}
+.admin-actions{display:flex;gap:8px}
+.btn-sm{padding:6px 14px;border-radius:5px;border:none;cursor:pointer;font-size:0.82rem;font-family:'EB Garamond',serif;font-weight:600;transition:all 0.2s}
+.btn-approve{background:#276749;color:#fff}
+.btn-approve:hover{background:#1E5237}
+.btn-reject{background:#C53030;color:#fff}
+.btn-reject:hover{background:#9B2C2C}
+.btn-edit{background:var(--gold);color:var(--maroon-dark)}
+.btn-edit:hover{background:var(--gold-light)}
+.btn-delete{background:#E53E3E;color:#fff}
+.btn-delete:hover{background:#C53030}
+
+/* STATUS BADGE */
+.status-badge{
+  display:inline-block;padding:2px 10px;border-radius:20px;font-size:0.72rem;
+  font-weight:700;letter-spacing:1px;text-transform:uppercase;
+}
+.status-public{background:#C6F6D5;color:#276749}
+.status-pending{background:#FEFCBF;color:#744210}
+.status-rejected{background:#FED7D7;color:#C53030}
+
+/* ABOUT */
+#about-page{max-width:900px;margin:0 auto;padding:40px 24px}
+.about-hero{
+  background:var(--maroon-dark);border-radius:16px;
+  padding:48px;margin-bottom:40px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.about-hero::before{
+  content:'𑀔';font-size:200px;position:absolute;
+  top:-40px;right:-20px;opacity:0.04;color:var(--gold);
+  font-family:'Noto Sans Devanagari',sans-serif;
+}
+.about-hero h1{font-family:'Cinzel Decorative',cursive;color:var(--gold-light);font-size:2rem;margin-bottom:16px}
+.about-hero p{color:var(--beige);font-style:italic;max-width:560px;margin:0 auto;font-size:1.1rem}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-bottom:40px}
+.about-card{background:#fff;border-radius:12px;padding:28px;border:1px solid var(--beige-dark);box-shadow:0 2px 12px rgba(43,12,0,0.07)}
+.about-card h3{font-family:'Cinzel Decorative',cursive;color:var(--maroon);font-size:1rem;margin-bottom:12px}
+.about-card p{color:var(--text-mid);font-size:0.92rem;line-height:1.8}
+
+/* LOGIN */
+.login-wrap{max-width:420px;margin:60px auto;padding:0 24px}
+.login-card{background:#fff;border-radius:16px;padding:40px;box-shadow:0 10px 40px rgba(43,12,0,0.15);border:1px solid var(--beige-dark)}
+.login-card h2{font-family:'Cinzel Decorative',cursive;color:var(--maroon);font-size:1.2rem;margin-bottom:24px;text-align:center}
+
+/* FILTERS */
+.filters-bar{
+  background:var(--beige);border:1px solid var(--beige-dark);
+  border-radius:10px;padding:16px 20px;
+  display:flex;align-items:center;flex-wrap:wrap;gap:16px;
+  margin-bottom:28px;
+}
+.filters-bar label{font-size:0.85rem;font-weight:600;color:var(--maroon)}
+.filter-control{
+  padding:7px 14px;border-radius:5px;border:1.5px solid var(--beige-dark);
+  font-family:'EB Garamond',serif;font-size:0.9rem;color:var(--text-dark);
+  background:#fff;outline:none;cursor:pointer;
+}
+.filter-control:focus{border-color:var(--gold)}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:24px;right:24px;
+  background:var(--maroon-dark);color:#fff;
+  padding:14px 24px;border-radius:10px;border-left:4px solid var(--gold);
+  font-size:0.9rem;z-index:9999;transform:translateY(100px);opacity:0;
+  transition:all 0.4s;max-width:320px;box-shadow:0 8px 30px rgba(0,0,0,0.3);
+}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* EMPTY STATE */
+.empty-state{
+  text-align:center;padding:60px 24px;color:var(--text-mid);
+}
+.empty-state .empty-icon{font-size:4rem;margin-bottom:16px;opacity:0.3}
+.empty-state h3{font-family:'Cinzel Decorative',cursive;color:var(--maroon-dark);margin-bottom:8px}
+
+/* FOOTER */
+footer{
+  background:var(--maroon-dark);border-top:3px solid var(--gold);
+  padding:48px 24px 24px;margin-top:60px;
+}
+.footer-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px}
+.footer-col h4{font-family:'Cinzel Decorative',cursive;color:var(--gold-light);font-size:0.9rem;margin-bottom:16px}
+.footer-col p,.footer-col a{color:var(--beige);font-size:0.88rem;line-height:1.9;text-decoration:none;display:block}
+.footer-col a:hover{color:var(--gold-light)}
+.footer-bottom{
+  border-top:1px solid rgba(201,146,42,0.2);
+  margin-top:32px;padding-top:20px;text-align:center;
+  color:rgba(244,236,216,0.5);font-size:0.8rem;
+}
+.footer-marathi{font-family:'Noto Sans Devanagari',sans-serif;color:var(--gold-pale);opacity:0.6;font-size:0.85rem;margin-top:4px}
+
+/* ORNAMENT */
+.ornament{text-align:center;color:var(--gold);opacity:0.4;font-size:1.5rem;margin:20px 0;letter-spacing:8px}
+
+/* LOADING SPINNER */
+.spinner{
+  display:inline-block;width:24px;height:24px;border:3px solid var(--beige-dark);
+  border-top-color:var(--maroon);border-radius:50%;animation:spin 0.7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .form-row{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .nav-links{gap:4px}
+  .nav-links a,.nav-links button{padding:5px 8px;font-size:0.85rem}
+  #hero-section{padding:60px 16px 80px}
+  .admin-item{flex-direction:column;align-items:flex-start}
+}
+
+/* ANIMATIONS */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeInUp 0.5s ease forwards}
+.fade-in-delay-1{animation-delay:0.1s;opacity:0}
+.fade-in-delay-2{animation-delay:0.2s;opacity:0}
+.fade-in-delay-3{animation-delay:0.3s;opacity:0}
+
+/* NOTIFICATION BANNER */
+.notif-banner{
+  background:var(--gold-pale);border-bottom:2px solid var(--gold);
+  padding:10px 24px;text-align:center;font-size:0.88rem;color:var(--maroon-dark);
+  display:none;
+}
+.notif-banner.show{display:block}
+</style>
+</head>
+<body>
+
+<!-- NOTIFICATION BANNER -->
+<div class="notif-banner" id="notif-banner"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#" onclick="showPage('home')">
+      Wada Treasures
+      <span>वाडा खजिना मार्केटप्लेस</span>
+    </a>
+    <div class="nav-links">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('browse')">Browse</a>
+      <a href="#" onclick="showPage('sell')" class="btn-sell">+ Sell to Owner</a>
+      <a href="#" onclick="showPage('about')">About</a>
+      <button id="notif-bell" onclick="showPage('admin')" style="display:none" title="Notifications">
+        🔔 <span id="notif-count" id="notif-count"></span>
+      </button>
+      <button id="admin-btn" onclick="showPage('admin')">Owner Login</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════ HOME PAGE ═══════════════ -->
+<div id="home" class="page active">
+  <!-- HERO -->
+  <div id="hero-section">
+    <div class="hero-badge">Est. Heritage 1780 · Pune, Maharashtra</div>
+    <h1 class="fade-in">Wada Treasures<br/>Marketplace</h1>
+    <p class="hero-sub fade-in fade-in-delay-1">Discover and trade unique artifacts from our historic Wada museum — where history finds new homes.</p>
+    <p class="hero-devanagari fade-in fade-in-delay-2">इतिहासाची मूल्यवान ठेव — आता तुमच्यासाठी उपलब्ध</p>
+    <div class="hero-buttons fade-in fade-in-delay-3">
+      <a href="#" class="btn-primary" onclick="showPage('browse')">Browse Treasures</a>
+      <a href="#" class="btn-outline" onclick="showPage('sell')">Offer Your Antique</a>
+    </div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-wrap" style="margin-top:-22px">
+    <div class="search-inner">
+      <input type="text" id="home-search" placeholder="Search artifacts, coins, textiles…" oninput="handleHomeSearch()"/>
+      <select id="home-cat-filter" onchange="handleHomeSearch()">
+        <option value="">All Categories</option>
+        <option>Antiques</option>
+        <option>Artifacts</option>
+        <option>Coins</option>
+        <option>Textiles</option>
+        <option>Manuscripts</option>
+        <option>Weapons</option>
+        <option>Paintings</option>
+        <option>Other</option>
+      </select>
+      <button onclick="handleHomeSearch()">🔍</button>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="section" style="padding-top:60px">
+    <h2 class="section-title">Browse by Category</h2>
+    <p class="section-sub">श्रेणीनुसार शोधा — Explore our curated collections</p>
+    <div class="divider"></div>
+    <div class="categories-grid">
+      <div class="cat-card" onclick="filterByCategory('Antiques')">
+        <span class="cat-icon">🏺</span>
+        <span>Antiques</span>
+        <span class="cat-marathi">पुरातन वस्तू</span>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('Artifacts')">
+        <span class="cat-icon">⚱️</span>
+        <span>Artifacts</span>
+        <span class="cat-marathi">कलाकृती</span>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('Coins')">
+        <span class="cat-icon">🪙</span>
+        <span>Coins</span>
+        <span class="cat-marathi">नाणी</span>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('Textiles')">
+        <span class="cat-icon">🧵</span>
+        <span>Textiles</span>
+        <span class="cat-marathi">कापड</span>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('Manuscripts')">
+        <span class="cat-icon">📜</span>
+        <span>Manuscripts</span>
+        <span class="cat-marathi">हस्तलिखित</span>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('Weapons')">
+        <span class="cat-icon">⚔️</span>
+        <span>Weapons</span>
+        <span class="cat-marathi">शस्त्रे</span>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('Paintings')">
+        <span class="cat-icon">🖼️</span>
+        <span>Paintings</span>
+        <span class="cat-marathi">चित्रे</span>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('')">
+        <span class="cat-icon">✨</span>
+        <span>All Items</span>
+        <span class="cat-marathi">सर्व वस्तू</span>
+      </div>
+    </div>
+
+    <!-- FEATURED LISTINGS -->
+    <h2 class="section-title">Featured Treasures</h2>
+    <p class="section-sub">विशेष वस्तू — Handpicked by our curator</p>
+    <div class="divider"></div>
+    <div class="listings-grid" id="featured-grid"></div>
+  </div>
+
+  <div class="ornament">❧ ✦ ❧</div>
+
+  <!-- STATS BAND -->
+  <div style="background:var(--maroon);padding:40px 24px;text-align:center">
+    <div style="max-width:800px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:32px">
+      <div>
+        <div style="font-family:'Cinzel Decorative',cursive;font-size:2rem;color:var(--gold-light)" id="stat-items">0</div>
+        <div style="color:var(--beige);font-size:0.9rem;margin-top:4px">Listed Treasures</div>
+        <div style="font-family:'Noto Sans Devanagari',sans-serif;color:var(--gold-pale);font-size:0.7rem;opacity:0.7">सूचीबद्ध खजिना</div>
+      </div>
+      <div>
+        <div style="font-family:'Cinzel Decorative',cursive;font-size:2rem;color:var(--gold-light)">240+</div>
+        <div style="color:var(--beige);font-size:0.9rem;margin-top:4px">Years of History</div>
+        <div style="font-family:'Noto Sans Devanagari',sans-serif;color:var(--gold-pale);font-size:0.7rem;opacity:0.7">इतिहासाची वर्षे</div>
+      </div>
+      <div>
+        <div style="font-family:'Cinzel Decorative',cursive;font-size:2rem;color:var(--gold-light)">7</div>
+        <div style="color:var(--beige);font-size:0.9rem;margin-top:4px">Collections</div>
+        <div style="font-family:'Noto Sans Devanagari',sans-serif;color:var(--gold-pale);font-size:0.7rem;opacity:0.7">संग्रह</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ BROWSE PAGE ═══════════════ -->
+<div id="browse" class="page">
+  <div class="page-header-band">
+    <h1>Browse All Treasures</h1>
+    <p>सर्व ऐतिहासिक वस्तू पाहा — Explore the complete collection</p>
+  </div>
+  <div class="section" style="padding-top:40px">
+    <div class="filters-bar">
+      <div>
+        <label>Category | श्रेणी</label><br/>
+        <select class="filter-control" id="browse-cat" onchange="renderBrowse()">
+          <option value="">All</option>
+          <option>Antiques</option>
+          <option>Artifacts</option>
+          <option>Coins</option>
+          <option>Textiles</option>
+          <option>Manuscripts</option>
+          <option>Weapons</option>
+          <option>Paintings</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div>
+        <label>Min Price</label><br/>
+        <input type="number" class="filter-control" id="browse-min" placeholder="₹ Min" oninput="renderBrowse()" style="width:120px"/>
+      </div>
+      <div>
+        <label>Max Price</label><br/>
+        <input type="number" class="filter-control" id="browse-max" placeholder="₹ Max" oninput="renderBrowse()" style="width:120px"/>
+      </div>
+      <div>
+        <label>Sort By</label><br/>
+        <select class="filter-control" id="browse-sort" onchange="renderBrowse()">
+          <option value="newest">Newest First</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+      <div>
+        <label>Search</label><br/>
+        <input type="text" class="filter-control" id="browse-search" placeholder="Keywords…" oninput="renderBrowse()" style="width:180px"/>
+      </div>
+    </div>
+    <div class="listings-grid" id="browse-grid"></div>
+    <div id="browse-empty" class="empty-state" style="display:none">
+      <div class="empty-icon">🏺</div>
+      <h3>No treasures found</h3>
+      <p>Try different filters or check back later</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SELL PAGE ═══════════════ -->
+<div id="sell" class="page">
+  <div class="page-header-band">
+    <h1>Offer Your Treasure</h1>
+    <p>आपली जुनी वस्तू वाडा मालकाला विका — Sell your antique directly to the Wada owner</p>
+  </div>
+  <div class="section" style="max-width:760px;padding-top:40px">
+    <div style="background:var(--beige);border:1px solid var(--beige-dark);border-radius:12px;padding:20px 24px;margin-bottom:28px">
+      <p style="color:var(--text-mid);font-size:0.92rem">
+        📌 <strong>How it works:</strong> Submit your item details and photos. The Wada owner will review your offer and contact you directly if interested. Your listing will appear publicly only after owner approval.
+      </p>
+    </div>
+    <form id="sell-form" onsubmit="submitOffer(event)">
+      <h3 style="font-family:'Cinzel Decorative',cursive;color:var(--maroon);margin-bottom:20px">Your Item Details | वस्तूची माहिती</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Item Title <span class="label-marathi">| वस्तूचे नाव</span></label>
+          <input class="form-control" id="offer-title" required placeholder="e.g., Peshwa Era Bronze Lamp" maxlength="100"/>
+        </div>
+        <div class="form-group">
+          <label>Category <span class="label-marathi">| श्रेणी</span></label>
+          <select class="form-control" id="offer-cat" required>
+            <option value="">Select category…</option>
+            <option>Antiques</option>
+            <option>Artifacts</option>
+            <option>Coins</option>
+            <option>Textiles</option>
+            <option>Manuscripts</option>
+            <option>Weapons</option>
+            <option>Paintings</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Description <span class="label-marathi">| वर्णन</span> <small style="color:var(--text-mid)">(max 300 chars)</small></label>
+        <textarea class="form-control" id="offer-desc" required maxlength="300" placeholder="Describe the item — age, material, condition, history…" oninput="updateCharCount(this,'offer-desc-count')"></textarea>
+        <small id="offer-desc-count" style="color:var(--text-mid)">0 / 300</small>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Asking Price <span class="label-marathi">| किंमत (₹)</span></label>
+          <input class="form-control" id="offer-price" type="number" min="1" required placeholder="e.g., 25000"/>
+        </div>
+        <div class="form-group">
+          <label>Item Age (approx.) <span class="label-marathi">| वय</span></label>
+          <input class="form-control" id="offer-age" placeholder="e.g., 150 years, circa 1850"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Photos <span class="label-marathi">| छायाचित्रे</span> <small style="color:var(--text-mid)">(up to 5 images, max 5MB each)</small></label>
+        <div class="img-upload-zone" id="offer-upload-zone" onclick="document.getElementById('offer-imgs').click()" ondrop="handleDrop(event,'offer-imgs','offer-previews')" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')">
+          <div style="font-size:2.5rem;margin-bottom:8px">📸</div>
+          <p style="color:var(--text-mid);font-size:0.9rem">Click or drag & drop your photos here</p>
+          <p style="color:var(--gold);font-size:0.8rem">छायाचित्रे येथे टाका</p>
+          <input type="file" id="offer-imgs" multiple accept="image/*" onchange="previewImages(this,'offer-previews')"/>
+        </div>
+        <div class="img-previews" id="offer-previews"></div>
+      </div>
+      <h3 style="font-family:'Cinzel Decorative',cursive;color:var(--maroon);margin-bottom:20px;margin-top:24px">Your Contact Info | संपर्क माहिती</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name <span class="label-marathi">| नाव</span></label>
+          <input class="form-control" id="offer-name" required placeholder="Full name"/>
+        </div>
+        <div class="form-group">
+          <label>Phone <span class="label-marathi">| फोन</span></label>
+          <input class="form-control" id="offer-phone" type="tel" required placeholder="+91 98765 43210"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email <span class="label-marathi">| ईमेल</span></label>
+        <input class="form-control" id="offer-email" type="email" required placeholder="your@email.com"/>
+      </div>
+      <div class="form-group">
+        <label>Additional Message <span class="label-marathi">| संदेश</span></label>
+        <textarea class="form-control" id="offer-msg" placeholder="Any additional details about the item's provenance or your asking terms…" style="min-height:80px"></textarea>
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%;padding:15px;font-size:0.95rem">
+        Submit Offer to Owner | मालकाकडे सादर करा
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ═══════════════ ABOUT PAGE ═══════════════ -->
+<div id="about" class="page">
+  <div style="max-width:900px;margin:0 auto;padding:40px 24px">
+    <div class="about-hero">
+      <h1>About Our Wada</h1>
+      <p>A living monument of Maharashtra's glorious Peshwa era, preserving centuries of art, culture, and heritage for future generations.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>🏛️ Our Heritage</h3>
+        <p>Built in the early 18th century, this Wada (traditional mansion) served as a center of Peshwa administration and culture. Its ornate wooden architecture, courtyards, and halls have witnessed some of Maharashtra's most important historical events.</p>
+      </div>
+      <div class="about-card">
+        <h3>🏺 The Museum</h3>
+        <p>Our museum houses over 500 artifacts — from Peshwa-era weapons and coins to rare manuscripts, textiles, and decorative arts. Each piece tells a story of the vibrant civilization that flourished in this region.</p>
+      </div>
+      <div class="about-card">
+        <h3>🛒 The Marketplace</h3>
+        <p>Wada Treasures Marketplace was created to share our unique collection with history enthusiasts worldwide, and to allow local families to offer their own antiques for our museum's consideration — preserving heritage together.</p>
+      </div>
+      <div class="about-card">
+        <h3>📍 Visit Us</h3>
+        <p>Located in Pune, Maharashtra. Open Tuesday–Sunday, 10am–5pm. For guided tours and group visits, please contact us in advance.</p>
+      </div>
+    </div>
+    <div style="background:#fff;border-radius:12px;padding:32px;border:1px solid var(--beige-dark);box-shadow:0 2px 12px rgba(43,12,0,0.07)">
+      <h3 style="font-family:'Cinzel Decorative',cursive;color:var(--maroon);margin-bottom:20px">Contact the Owner | मालकाशी संपर्क करा</h3>
+      <form id="about-contact-form" onsubmit="sendContactMsg(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input class="form-control" id="contact-name" required placeholder="Full name"/>
+          </div>
+          <div class="form-group">
+            <label>Your Email / Phone</label>
+            <input class="form-control" id="contact-contact" required placeholder="email or phone"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea class="form-control" id="contact-msg" required placeholder="Your message…" style="min-height:100px"></textarea>
+        </div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          <button type="submit" class="btn-primary">Send Message</button>
+          <a href="https://wa.me/919876543210?text=Hello%2C%20I%20am%20interested%20in%20Wada%20Treasures" target="_blank" class="btn-whatsapp" style="text-decoration:none">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            WhatsApp Owner
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ ADMIN LOGIN PAGE ═══════════════ -->
+<div id="login-page" class="page" style="display:none">
+  <div class="login-wrap">
+    <div style="text-align:center;margin-bottom:24px">
+      <div style="font-size:3rem">🔐</div>
+      <h1 style="font-family:'Cinzel Decorative',cursive;color:var(--maroon);font-size:1.4rem">Owner Access</h1>
+      <p style="color:var(--text-mid);font-style:italic">वाडा मालकाचे लॉगिन</p>
+    </div>
+    <div class="login-card">
+      <h2>Admin Login</h2>
+      <form onsubmit="adminLogin(event)">
+        <div class="form-group">
+          <label>Email</label>
+          <input class="form-control" id="login-email" type="email" required placeholder="owner@wada.com" value="owner@wada.com"/>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input class="form-control" id="login-pass" type="password" required placeholder="••••••••" value="wada1234"/>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;padding:14px">Login | लॉगिन करा</button>
+        <p style="font-size:0.78rem;color:var(--text-mid);text-align:center;margin-top:12px">Demo: owner@wada.com / wada1234</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ ADMIN DASHBOARD ═══════════════ -->
+<div id="admin-page" class="page" style="display:none">
+  <div class="page-header-band" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+    <div>
+      <h1 style="font-size:1.4rem">Owner Dashboard</h1>
+      <p>वाडा मालकाचे नियंत्रण पटल</p>
+    </div>
+    <button onclick="adminLogout()" style="background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.3);padding:8px 20px;border-radius:6px;cursor:pointer;font-family:'EB Garamond',serif">Logout</button>
+  </div>
+  <div style="max-width:1100px;margin:0 auto;padding:32px 24px">
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchAdminTab('post')">📝 Post New Item</button>
+      <button class="admin-tab" onclick="switchAdminTab('my-listings')">🏺 My Listings <span id="my-count" style="background:var(--maroon);color:#fff;border-radius:10px;padding:1px 8px;font-size:0.75rem;margin-left:4px"></span></button>
+      <button class="admin-tab" onclick="switchAdminTab('offers')">📬 Pending Offers <span id="pending-count" style="background:#E53E3E;color:#fff;border-radius:10px;padding:1px 8px;font-size:0.75rem;margin-left:4px"></span></button>
+    </div>
+
+    <!-- POST NEW ITEM -->
+    <div class="admin-panel active" id="panel-post">
+      <h3 style="font-family:'Cinzel Decorative',cursive;color:var(--maroon);margin-bottom:20px">Add New Museum Item | नवीन वस्तू जोडा</h3>
+      <form id="post-form" onsubmit="postOwnerItem(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Item Title</label>
+            <input class="form-control" id="post-title" required placeholder="Descriptive title" maxlength="100"/>
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select class="form-control" id="post-cat" required>
+              <option value="">Select…</option>
+              <option>Antiques</option><option>Artifacts</option><option>Coins</option>
+              <option>Textiles</option><option>Manuscripts</option><option>Weapons</option>
+              <option>Paintings</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description <small style="color:var(--text-mid)">(max 300 chars)</small></label>
+          <textarea class="form-control" id="post-desc" required maxlength="300" oninput="updateCharCount(this,'post-desc-count')"></textarea>
+          <small id="post-desc-count" style="color:var(--text-mid)">0 / 300</small>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Price (₹)</label>
+            <input class="form-control" id="post-price" type="number" min="1" required placeholder="e.g., 50000"/>
+          </div>
+          <div class="form-group">
+            <label>Item Age</label>
+            <input class="form-control" id="post-age" placeholder="e.g., 200 years, circa 1800"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Photos (up to 5)</label>
+          <div class="img-upload-zone" onclick="document.getElementById('post-imgs').click()" ondrop="handleDrop(event,'post-imgs','post-previews')" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')">
+            <div style="font-size:2rem;margin-bottom:6px">📷</div>
+            <p style="color:var(--text-mid);font-size:0.9rem">Click or drag photos here</p>
+            <input type="file" id="post-imgs" multiple accept="image/*" onchange="previewImages(this,'post-previews')"/>
+          </div>
+          <div class="img-previews" id="post-previews"></div>
+        </div>
+        <button type="submit" class="btn-primary">Publish Item | वस्तू प्रकाशित करा</button>
+      </form>
+    </div>
+
+    <!-- MY LISTINGS -->
+    <div class="admin-panel" id="panel-my-listings">
+      <h3 style="font-family:'Cinzel Decorative',cursive;color:var(--maroon);margin-bottom:20px">My Published Listings</h3>
+      <div id="my-listings-list"></div>
+    </div>
+
+    <!-- PENDING OFFERS -->
+    <div class="admin-panel" id="panel-offers">
+      <h3 style="font-family:'Cinzel Decorative',cursive;color:var(--maroon);margin-bottom:20px">Offers from Public</h3>
+      <div id="offers-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ ITEM DETAIL MODAL ═══════════════ -->
+<div class="modal-overlay" id="item-modal">
+  <div class="modal" style="max-width:760px">
+    <div class="modal-header">
+      <h2 id="modal-title">Item Title</h2>
+      <button class="modal-close" onclick="closeModal('item-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="item-imgs-slider" id="modal-slider"></div>
+      <div class="slider-dots" id="modal-dots"></div>
+      <div style="display:flex;align-items:center;gap:12px;margin:16px 0">
+        <span id="modal-cat" class="status-badge" style="background:var(--beige);color:var(--maroon)"></span>
+        <span id="modal-age" style="color:var(--text-mid);font-size:0.85rem"></span>
+      </div>
+      <div class="detail-price" id="modal-price"></div>
+      <p class="detail-desc" id="modal-desc"></p>
+      <div class="detail-meta" id="modal-meta"></div>
+      <a id="modal-wa" href="#" target="_blank" class="btn-whatsapp" style="margin-bottom:16px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Enquire via WhatsApp
+      </a>
+      <div class="contact-form">
+        <h3>Contact Owner | मालकाशी संपर्क करा</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input class="form-control" id="modal-cname" placeholder="Your full name"/>
+          </div>
+          <div class="form-group">
+            <label>Phone / Email</label>
+            <input class="form-control" id="modal-ccontact" placeholder="+91 or email"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea class="form-control" id="modal-cmsg" placeholder="Your interest or questions…" style="min-height:80px"></textarea>
+        </div>
+        <button class="btn-primary" onclick="sendItemEnquiry()">Send Enquiry</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Wada Treasures</h4>
+      <p style="font-style:italic;margin-bottom:12px">वाडा खजिना मार्केटप्लेस</p>
+      <p>A living marketplace preserving Maharashtra's rich cultural heritage — one artifact at a time.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links | द्रुत दुवे</h4>
+      <a href="#" onclick="showPage('home')">Home | मुख्यपृष्ठ</a>
+      <a href="#" onclick="showPage('browse')">Browse | ब्राउझ करा</a>
+      <a href="#" onclick="showPage('sell')">Sell to Owner | विकणे</a>
+      <a href="#" onclick="showPage('about')">About | आमच्याबद्दल</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact | संपर्क</h4>
+      <p>📍 Shaniwar Peth, Pune, Maharashtra 411030</p>
+      <p>📞 +91 98765 43210</p>
+      <p>✉️ owner@wada.com</p>
+      <p>⏰ Tue–Sun: 10am–5pm</p>
+    </div>
+    <div class="footer-col">
+      <h4>Categories | श्रेण्या</h4>
+      <a href="#" onclick="filterByCategory('Antiques')">Antiques | पुरातन</a>
+      <a href="#" onclick="filterByCategory('Coins')">Coins | नाणी</a>
+      <a href="#" onclick="filterByCategory('Manuscripts')">Manuscripts | हस्तलिखित</a>
+      <a href="#" onclick="filterByCategory('Textiles')">Textiles | कापड</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Wada Treasures Marketplace · Preserving Heritage · All rights reserved</p>
+    <p class="footer-marathi">वाडा खजिना — महाराष्ट्राचा सांस्कृतिक वारसा जपणारे</p>
+  </div>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let state = {
+  isAdmin: false,
+  listings: [],
+  offers: [],
+  currentPage: 'home',
+  uploadedFiles: {offer: [], post: []},
+};
+
+// OWNER CONFIG (in real app: from backend env)
+const OWNER_EMAIL = 'owner@wada.com';
+const OWNER_PASS = 'wada1234';
+const OWNER_PHONE = '919876543210';
+
+// ═══════════════════════════════════════════
+// SEED DATA
+// ═══════════════════════════════════════════
+function seedData() {
+  const seed = [
+    {
+      id: 1, title: 'Peshwa Era Bronze Oil Lamp',
+      desc: 'A stunning 18th century bronze diya (oil lamp) with intricate lotus engravings, believed to have been used in the Peshwa court during festivals. Exceptional preservation with original patina.',
+      price: 85000, category: 'Antiques', status: 'public', posted_by: 'owner',
+      age: 'Circa 1750, ~270 years', created_at: Date.now() - 86400000*10,
+      images: ['data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" style="background:#8B6914"><text x="200" y="140" text-anchor="middle" fill="#F5D98E" font-size="60">🪔</text><text x="200" y="200" text-anchor="middle" fill="#F5D98E" font-size="18" font-family="serif">Bronze Diya • 1750</text><text x="200" y="230" text-anchor="middle" fill="#E8B84B" font-size="13">Peshwa Era Artifact</text></svg>`)]
+    },
+    {
+      id: 2, title: 'Maratha Empire Silver Coin Collection',
+      desc: 'A rare collection of 12 silver mohar coins from the Maratha Empire (1674–1818). Each coin bears the royal seal. Authenticated by the Archaeological Survey. Museum-quality display case included.',
+      price: 2,20000, category: 'Coins', status: 'public', posted_by: 'owner',
+      age: '17th–18th century, 200-350 years', created_at: Date.now() - 86400000*7,
+      images: ['data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" style="background:#2A1A00"><text x="200" y="130" text-anchor="middle" fill="#C9922A" font-size="55">🪙</text><text x="200" y="200" text-anchor="middle" fill="#F5D98E" font-size="18" font-family="serif">Silver Mohar Coins</text><text x="200" y="230" text-anchor="middle" fill="#E8B84B" font-size="13">Maratha Empire • 12 Pieces</text></svg>`)]
+    },
+    {
+      id: 3, title: 'Paithani Silk Saree — Royal Weave',
+      desc: 'An extraordinary 19th century Paithani saree in deep crimson with pure gold zari work. The peacock and lotus motifs are hand-woven with remarkable precision. Belonged to a noble Pune family.',
+      price: 1,50000, category: 'Textiles', status: 'public', posted_by: 'owner',
+      age: 'Circa 1880, ~145 years', created_at: Date.now() - 86400000*5,
+      images: ['data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" style="background:#6B1A1A"><text x="200" y="130" text-anchor="middle" fill="#E8B84B" font-size="60">🧵</text><text x="200" y="200" text-anchor="middle" fill="#F5D98E" font-size="18" font-family="serif">Paithani Saree</text><text x="200" y="230" text-anchor="middle" fill="#E8B84B" font-size="13">Royal Weave • Circa 1880</text></svg>`)]
+    },
+    {
+      id: 4, title: 'Sanskrit Manuscript — Shivkalin Granth',
+      desc: 'Handwritten Sanskrit manuscript on palm leaf, documenting administrative records of the Maratha kingdom. Approximately 340 pages with original wooden covers. Extremely rare historical document.',
+      price: 4,75000, category: 'Manuscripts', status: 'public', posted_by: 'owner',
+      age: 'Late 17th century, ~330 years', created_at: Date.now() - 86400000*3,
+      images: ['data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" style="background:#3D2B00"><text x="200" y="130" text-anchor="middle" fill="#C9922A" font-size="60">📜</text><text x="200" y="200" text-anchor="middle" fill="#F5D98E" font-size="18" font-family="serif">Sanskrit Manuscript</text><text x="200" y="230" text-anchor="middle" fill="#E8B84B" font-size="13">Palm Leaf • 17th Century</text></svg>`)]
+    },
+    {
+      id: 5, title: 'Peshwa Era Tulwar Sword',
+      desc: 'A ceremonial curved sword (tulwar) with damascus steel blade and ivory handle inlaid with gold. The pommel bears the Peshwa crest. Exceptional craftsmanship typical of Pune armourers of the period.',
+      price: 3,20000, category: 'Weapons', status: 'public', posted_by: 'owner',
+      age: 'Circa 1780, ~245 years', created_at: Date.now() - 86400000*1,
+      images: ['data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" style="background:#1A1A2E"><text x="200" y="130" text-anchor="middle" fill="#C9922A" font-size="60">⚔️</text><text x="200" y="200" text-anchor="middle" fill="#F5D98E" font-size="18" font-family="serif">Peshwa Tulwar</text><text x="200" y="230" text-anchor="middle" fill="#E8B84B" font-size="13">Damascus Steel • Circa 1780</text></svg>`)]
+    },
+    {
+      id: 6, title: 'Miniature Rajput Court Painting',
+      desc: 'Exquisite miniature painting depicting a Rajput court scene, painted with natural pigments on handmade paper. 14×10 inches. Fine detailing of costumes, jewelry, and architectural elements.',
+      price: 95000, category: 'Paintings', status: 'public', posted_by: 'owner',
+      age: '18th century, ~220 years', created_at: Date.now() - 86400000*2,
+      images: ['data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" style="background:#2D1B00"><text x="200" y="130" text-anchor="middle" fill="#E8B84B" font-size="60">🖼️</text><text x="200" y="200" text-anchor="middle" fill="#F5D98E" font-size="18" font-family="serif">Miniature Painting</text><text x="200" y="230" text-anchor="middle" fill="#E8B84B" font-size="13">Natural Pigments • 18th Century</text></svg>`)]
+    },
+  ];
+  state.listings = seed;
+
+  // Seed one pending offer for demo
+  state.offers = [{
+    id: 101, title: 'Old Copper Vessel — Family Heirloom',
+    desc: 'Large copper water vessel (gaggar) from my great-grandmother\'s time. Has decorative engravings. Estimated 100+ years old.',
+    price: 12000, category: 'Antiques', status: 'pending', posted_by: 'user',
+    age: 'Circa 1920, ~100 years', created_at: Date.now() - 3600000,
+    submitter: {name: 'Ramesh Kulkarni', email: 'ramesh@example.com', phone: '+91 94523 11234'},
+    images: ['data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" style="background:#5C3D00"><text x="200" y="130" text-anchor="middle" fill="#C9922A" font-size="60">🏺</text><text x="200" y="200" text-anchor="middle" fill="#F5D98E" font-size="18" font-family="serif">Copper Gaggar</text><text x="200" y="230" text-anchor="middle" fill="#E8B84B" font-size="13">Family Heirloom • ~1920</text></svg>`)]
+  }];
+}
+
+// ═══════════════════════════════════════════
+// NAV / PAGE ROUTING
+// ═══════════════════════════════════════════
+function showPage(pageId) {
+  // Admin gating
+  if (pageId === 'admin') {
+    if (!state.isAdmin) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('login-page').classList.add('active');
+      return;
+    }
+    renderAdminDashboard();
+  }
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById(
+    pageId === 'admin' ? 'admin-page' : pageId
+  );
+  if (page) { page.classList.add('active'); window.scrollTo(0,0); }
+  state.currentPage = pageId;
+  if (pageId === 'browse') renderBrowse();
+  if (pageId === 'home') renderFeatured();
+}
+
+// ═══════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════
+function adminLogin(e) {
+  e.preventDefault();
+  const email = document.getElementById('login-email').value;
+  const pass = document.getElementById('login-pass').value;
+  if (email === OWNER_EMAIL && pass === OWNER_PASS) {
+    state.isAdmin = true;
+    document.getElementById('admin-btn').textContent = 'Dashboard 🔐';
+    document.getElementById('notif-bell').style.display = 'flex';
+    updateNotifCount();
+    showPage('admin');
+    showToast('✅ Welcome, Wada Owner! | स्वागत आहे!');
+  } else {
+    showToast('❌ Invalid credentials. Try owner@wada.com / wada1234');
+  }
+}
+
+function adminLogout() {
+  state.isAdmin = false;
+  document.getElementById('admin-btn').textContent = 'Owner Login';
+  document.getElementById('notif-bell').style.display = 'none';
+  showPage('home');
+  showToast('Logged out successfully');
+}
+
+// ═══════════════════════════════════════════
+// RENDER LISTINGS
+// ═══════════════════════════════════════════
+function createItemCard(item) {
+  const img = item.images && item.images[0] ? item.images[0] : 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" style="background:#F4ECD8"><text x="200" y="160" text-anchor="middle" fill="#C9922A" font-size="60">🏺</text></svg>`);
+  const price = typeof item.price === 'number' ? item.price : parseInt(item.price) || 0;
+  return `<div class="item-card" onclick="openItemModal(${item.id})">
+    <div class="item-card-img">
+      <img src="${img}" alt="${item.title}" loading="lazy"/>
+      <span class="item-badge">${item.category}</span>
+    </div>
+    <div class="item-card-body">
+      <div class="item-cat">${item.category}</div>
+      <h3 class="item-title">${item.title}</h3>
+      <p class="item-desc">${item.desc}</p>
+      <div class="item-footer">
+        <span class="item-price">₹ ${price.toLocaleString('en-IN')}</span>
+        <button class="btn-contact" onclick="event.stopPropagation();openItemModal(${item.id})">Enquire →</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderFeatured() {
+  const grid = document.getElementById('featured-grid');
+  const public_items = state.listings.filter(l => l.status === 'public').slice(0,6);
+  grid.innerHTML = public_items.map(createItemCard).join('');
+  document.getElementById('stat-items').textContent = state.listings.filter(l=>l.status==='public').length + '+';
+}
+
+function renderBrowse() {
+  const cat = document.getElementById('browse-cat').value;
+  const minP = parseFloat(document.getElementById('browse-min').value) || 0;
+  const maxP = parseFloat(document.getElementById('browse-max').value) || Infinity;
+  const sort = document.getElementById('browse-sort').value;
+  const q = document.getElementById('browse-search').value.toLowerCase();
+
+  let items = state.listings.filter(l => l.status === 'public');
+  if (cat) items = items.filter(i => i.category === cat);
+  if (minP) items = items.filter(i => i.price >= minP);
+  if (maxP < Infinity) items = items.filter(i => i.price <= maxP);
+  if (q) items = items.filter(i => i.title.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q));
+
+  if (sort === 'price-asc') items.sort((a,b) => a.price - b.price);
+  else if (sort === 'price-desc') items.sort((a,b) => b.price - a.price);
+  else items.sort((a,b) => b.created_at - a.created_at);
+
+  const grid = document.getElementById('browse-grid');
+  const empty = document.getElementById('browse-empty');
+  if (items.length === 0) { grid.innerHTML=''; empty.style.display='block'; }
+  else { empty.style.display='none'; grid.innerHTML = items.map(createItemCard).join(''); }
+}
+
+function handleHomeSearch() {
+  const q = document.getElementById('home-search').value;
+  const cat = document.getElementById('home-cat-filter').value;
+  if (q || cat) {
+    document.getElementById('browse-search').value = q;
+    document.getElementById('browse-cat').value = cat;
+    showPage('browse');
+  }
+}
+
+function filterByCategory(cat) {
+  document.getElementById('browse-cat').value = cat;
+  document.getElementById('browse-search').value = '';
+  showPage('browse');
+}
+
+// ═══════════════════════════════════════════
+// ITEM MODAL
+// ═══════════════════════════════════════════
+function openItemModal(id) {
+  const allItems = [...state.listings, ...state.offers.filter(o=>o.status==='public')];
+  const item = allItems.find(i => i.id === id);
+  if (!item) return;
+
+  document.getElementById('modal-title').textContent = item.title;
+  document.getElementById('modal-price').textContent = '₹ ' + (item.price||0).toLocaleString('en-IN');
+  document.getElementById('modal-desc').textContent = item.desc;
+  document.getElementById('modal-cat').textContent = item.category;
+  document.getElementById('modal-age').textContent = item.age || '';
+
+  const slider = document.getElementById('modal-slider');
+  const dots = document.getElementById('modal-dots');
+  const imgs = item.images && item.images.length ? item.images : [''];
+  slider.innerHTML = imgs.map((src,i) => `<img src="${src}" class="${i===0?'active':''}" alt=""/>`).join('');
+  dots.innerHTML = imgs.length > 1 ? imgs.map((s,i) => `<button class="slider-dot ${i===0?'active':''}" onclick="slideImg(${i})"></button>`).join('') : '';
+
+  document.getElementById('modal-meta').innerHTML = `
+    <strong>Category:</strong> <span>${item.category}</span> &nbsp;|&nbsp;
+    <strong>Age:</strong> <span>${item.age || 'Not specified'}</span> &nbsp;|&nbsp;
+    <strong>Listed by:</strong> <span>${item.posted_by === 'owner' ? 'Wada Museum' : 'Verified Seller'}</span>
+  `;
+
+  const wa = `https://wa.me/${OWNER_PHONE}?text=Hello%2C%20I%20am%20interested%20in%20*${encodeURIComponent(item.title)}*%20listed%20on%20Wada%20Treasures%20Marketplace.%20Asking%20price%3A%20%E2%82%B9${(item.price||0).toLocaleString('en-IN')}.`;
+  document.getElementById('modal-wa').href = wa;
+
+  document.getElementById('item-modal').classList.add('open');
+}
+
+function slideImg(idx) {
+  const imgs = document.querySelectorAll('#modal-slider img');
+  const dots = document.querySelectorAll('.slider-dot');
+  imgs.forEach((img,i) => img.className = i===idx ? 'active' : '');
+  dots.forEach((dot,i) => dot.className = 'slider-dot' + (i===idx?' active':''));
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function sendItemEnquiry() {
+  const name = document.getElementById('modal-cname').value;
+  const contact = document.getElementById('modal-ccontact').value;
+  const msg = document.getElementById('modal-cmsg').value;
+  if (!name || !contact || !msg) { showToast('⚠️ Please fill all contact fields'); return; }
+  showToast('✅ Enquiry sent! The owner will contact you soon. | संदेश पाठवला!');
+  document.getElementById('modal-cname').value = '';
+  document.getElementById('modal-ccontact').value = '';
+  document.getElementById('modal-cmsg').value = '';
+  closeModal('item-modal');
+  // In real app: POST to /api/enquiry
+}
+
+// ═══════════════════════════════════════════
+// IMAGE UPLOAD
+// ═══════════════════════════════════════════
+let uploadFiles = {};
+
+function previewImages(input, previewId) {
+  const files = Array.from(input.files).slice(0,5);
+  const container = document.getElementById(previewId);
+  uploadFiles[previewId] = files;
+  container.innerHTML = '';
+  files.forEach((file, idx) => {
+    if (file.size > 5*1024*1024) { showToast('⚠️ ' + file.name + ' exceeds 5MB limit'); return; }
+    const reader = new FileReader();
+    reader.onload = e => {
+      const wrap = document.createElement('div');
+      wrap.className = 'img-preview-wrap';
+      wrap.innerHTML = `<img class="img-preview" src="${e.target.result}" alt="preview"/><button class="img-remove" onclick="removePreview('${previewId}',${idx},this.parentElement)">×</button>`;
+      container.appendChild(wrap);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function removePreview(previewId, idx, el) {
+  el.remove();
+  if (uploadFiles[previewId]) uploadFiles[previewId].splice(idx, 1);
+}
+
+function handleDrop(e, inputId, previewId) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('dragover');
+  const dt = e.dataTransfer;
+  const input = document.getElementById(inputId);
+  // Create fake file list isn't possible natively, just preview
+  const files = Array.from(dt.files).filter(f => f.type.startsWith('image/'));
+  uploadFiles[previewId] = files;
+  const container = document.getElementById(previewId);
+  container.innerHTML = '';
+  files.slice(0,5).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const wrap = document.createElement('div');
+      wrap.className = 'img-preview-wrap';
+      wrap.innerHTML = `<img class="img-preview" src="${e.target.result}" alt="preview"/>`;
+      container.appendChild(wrap);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function getPreviewImages(previewId) {
+  return Array.from(document.querySelectorAll(`#${previewId} .img-preview`)).map(img => img.src);
+}
+
+// ═══════════════════════════════════════════
+// SUBMIT OFFER (PUBLIC → OWNER)
+// ═══════════════════════════════════════════
+function submitOffer(e) {
+  e.preventDefault();
+  const images = getPreviewImages('offer-previews');
+  const offer = {
+    id: Date.now(),
+    title: document.getElementById('offer-title').value,
+    desc: document.getElementById('offer-desc').value,
+    price: parseFloat(document.getElementById('offer-price').value),
+    category: document.getElementById('offer-cat').value,
+    age: document.getElementById('offer-age').value,
+    status: 'pending',
+    posted_by: 'user',
+    created_at: Date.now(),
+    images: images.length ? images : ['data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" style="background:#5C3D00"><text x="200" y="160" text-anchor="middle" fill="#C9922A" font-size="60">🏺</text></svg>`)],
+    submitter: {
+      name: document.getElementById('offer-name').value,
+      email: document.getElementById('offer-email').value,
+      phone: document.getElementById('offer-phone').value,
+      msg: document.getElementById('offer-msg').value,
+    }
+  };
+  state.offers.push(offer);
+  updateNotifCount();
+
+  // Show notification banner
+  const banner = document.getElementById('notif-banner');
+  banner.textContent = '🔔 New offer submitted! Owner notified. | नवीन ऑफर सादर केली!';
+  banner.classList.add('show');
+  setTimeout(() => banner.classList.remove('show'), 5000);
+
+  showToast('✅ Offer submitted! The owner will review and contact you. | ऑफर सादर केली!');
+  document.getElementById('sell-form').reset();
+  document.getElementById('offer-previews').innerHTML = '';
+  // In real app: POST to /api/offers + send email via Nodemailer
+}
+
+// ═══════════════════════════════════════════
+// ADMIN - POST ITEM
+// ═══════════════════════════════════════════
+function postOwnerItem(e) {
+  e.preventDefault();
+  const images = getPreviewImages('post-previews');
+  const item = {
+    id: Date.now(),
+    title: document.getElementById('post-title').value,
+    desc: document.getElementById('post-desc').value,
+    price: parseFloat(document.getElementById('post-price').value),
+    category: document.getElementById('post-cat').value,
+    age: document.getElementById('post-age').value,
+    status: 'public',
+    posted_by: 'owner',
+    created_at: Date.now(),
+    images: images.length ? images : ['data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" style="background:#8B6914"><text x="200" y="160" text-anchor="middle" fill="#F5D98E" font-size="60">🏺</text></svg>`)],
+  };
+  state.listings.unshift(item);
+  document.getElementById('post-form').reset();
+  document.getElementById('post-previews').innerHTML = '';
+  showToast('✅ Item published successfully! | वस्तू प्रकाशित झाली!');
+  switchAdminTab('my-listings');
+}
+
+// ═══════════════════════════════════════════
+// ADMIN DASHBOARD
+// ═══════════════════════════════════════════
+function renderAdminDashboard() {
+  updateNotifCount();
+  renderMyListings();
+  renderOffers();
+}
+
+function switchAdminTab(tab) {
+  document.querySelectorAll('.admin-tab').forEach((t,i) => {
+    t.classList.toggle('active', ['post','my-listings','offers'][i] === tab);
+  });
+  document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(`panel-${tab}`).classList.add('active');
+  if (tab === 'my-listings') renderMyListings();
+  if (tab === 'offers') renderOffers();
+}
+
+function renderMyListings() {
+  const mine = state.listings.filter(l => l.posted_by === 'owner');
+  document.getElementById('my-count').textContent = mine.length;
+  const list = document.getElementById('my-listings-list');
+  if (mine.length === 0) { list.innerHTML = '<div class="empty-state"><div class="empty-icon">📝</div><h3>No listings yet</h3><p>Post your first museum item</p></div>'; return; }
+  list.innerHTML = mine.map(item => `
+    <div class="admin-item">
+      <img src="${item.images[0]}" alt="${item.title}"/>
+      <div class="admin-item-info">
+        <h4>${item.title}</h4>
+        <p>₹ ${(item.price||0).toLocaleString('en-IN')} · ${item.category} · ${item.age || ''}</p>
+        <span class="status-badge status-${item.status}">${item.status}</span>
+      </div>
+      <div class="admin-actions">
+        <button class="btn-sm btn-edit" onclick="editItem(${item.id})">✏️ Edit</button>
+        <button class="btn-sm btn-delete" onclick="deleteItem(${item.id})">🗑️ Delete</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderOffers() {
+  const pending = state.offers.filter(o => o.status === 'pending');
+  document.getElementById('pending-count').textContent = pending.length;
+  const list = document.getElementById('offers-list');
+  if (state.offers.length === 0) { list.innerHTML = '<div class="empty-state"><div class="empty-icon">📬</div><h3>No offers yet</h3><p>Public offers will appear here</p></div>'; return; }
+  list.innerHTML = state.offers.map(offer => `
+    <div class="admin-item" id="offer-${offer.id}">
+      <img src="${offer.images[0]}" alt="${offer.title}"/>
+      <div class="admin-item-info">
+        <h4>${offer.title}</h4>
+        <p>₹ ${(offer.price||0).toLocaleString('en-IN')} · ${offer.category} · ${offer.age || ''}</p>
+        <p style="font-size:0.8rem;margin-top:4px">
+          👤 ${offer.submitter.name} · 📞 ${offer.submitter.phone} · ✉️ ${offer.submitter.email}
+        </p>
+        <p style="font-size:0.8rem;color:var(--text-mid);margin-top:4px">${offer.desc}</p>
+        <span class="status-badge status-${offer.status}">${offer.status}</span>
+      </div>
+      <div class="admin-actions">
+        ${offer.status === 'pending' ? `
+          <button class="btn-sm btn-approve" onclick="approveOffer(${offer.id})">✅ Approve</button>
+          <button class="btn-sm btn-reject" onclick="rejectOffer(${offer.id})">❌ Reject</button>
+        ` : `<span style="font-size:0.8rem;color:var(--text-mid)">${offer.status}</span>`}
+      </div>
+    </div>
+  `).join('');
+}
+
+function approveOffer(id) {
+  const offer = state.offers.find(o => o.id === id);
+  if (!offer) return;
+  offer.status = 'public';
+  // Move to public listings
+  state.listings.unshift({...offer, posted_by:'user'});
+  updateNotifCount();
+  renderOffers();
+  showToast('✅ Offer approved and published! | ऑफर मंजूर!');
+}
+
+function rejectOffer(id) {
+  const offer = state.offers.find(o => o.id === id);
+  if (!offer) return;
+  offer.status = 'rejected';
+  updateNotifCount();
+  renderOffers();
+  showToast('Offer rejected. | ऑफर नाकारली.');
+}
+
+function deleteItem(id) {
+  if (!confirm('Delete this listing? | हे लिस्टिंग हटवायचे का?')) return;
+  state.listings = state.listings.filter(l => l.id !== id);
+  renderMyListings();
+  showToast('Item deleted. | वस्तू हटवली.');
+}
+
+function editItem(id) {
+  const item = state.listings.find(l => l.id === id);
+  if (!item) return;
+  // Populate form
+  document.getElementById('post-title').value = item.title;
+  document.getElementById('post-desc').value = item.desc;
+  document.getElementById('post-price').value = item.price;
+  document.getElementById('post-cat').value = item.category;
+  document.getElementById('post-age').value = item.age || '';
+  // Remove old, switch to form
+  state.listings = state.listings.filter(l => l.id !== id);
+  switchAdminTab('post');
+  showToast('Edit mode — update fields and repost');
+}
+
+function updateNotifCount() {
+  const pending = state.offers.filter(o => o.status === 'pending').length;
+  const el = document.getElementById('notif-count');
+  if (el) { el.textContent = pending; el.style.display = pending > 0 ? 'flex' : 'none'; }
+}
+
+// ═══════════════════════════════════════════
+// CONTACT
+// ═══════════════════════════════════════════
+function sendContactMsg(e) {
+  e.preventDefault();
+  showToast('✅ Message sent! We\'ll be in touch soon. | संदेश पाठवला!');
+  document.getElementById('about-contact-form').reset();
+}
+
+// ═══════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════
+function updateCharCount(el, countId) {
+  document.getElementById(countId).textContent = el.value.length + ' / ' + el.maxLength;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// Close modals on backdrop click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+});
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+seedData();
+renderFeatured();
+
+// Animate stats counter
+function animateCount(el, target) {
+  let n = 0;
+  const step = Math.ceil(target / 30);
+  const iv = setInterval(() => {
+    n = Math.min(n + step, target);
+    el.textContent = n + '+';
+    if (n >= target) clearInterval(iv);
+  }, 40);
+}
+setTimeout(() => {
+  animateCount(document.getElementById('stat-items'), state.listings.filter(l=>l.status==='public').length);
+}, 500);
+</script>
+</body>
+</html>
